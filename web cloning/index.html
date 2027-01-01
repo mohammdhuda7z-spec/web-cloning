@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tobazon — demo clone e-commerce bergaya Amazon. Belanja jutaan produk dengan harga terbaik." />
+  <meta name="theme-color" content="#131921" />
+  <title>Tobazon — Belanja Online Mudah & Hemat</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131921'/%3E%3Ctext x='30' y='45' font-size='38' font-family='Arial,sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3Et%3C/text%3E%3Cpath d='M12 44 Q32 58 52 42' stroke='%23FEBD69' stroke-width='4.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M46 38 L54 41 L49 49 Z' fill='%23FEBD69'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ SVG ICON SPRITE ============ -->
+  <svg width="0" height="0" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/>
+      <circle cx="12" cy="10" r="2.6"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="m20.5 20.5-4-4"/>
+    </symbol>
+    <symbol id="i-chev-down" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6"/>
+    </symbol>
+    <symbol id="i-chev-right" viewBox="0 0 24 24">
+      <path d="m9 6 6 6-6 6"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M3 6h18M3 12h18M3 18h18"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24">
+      <path d="M15 5l-7 7 7 7"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="m9 5 7 7-7 7"/>
+    </symbol>
+    <symbol id="i-cart" viewBox="0 0 38 26">
+      <path d="M2.5 3.5h4l3.1 13.6a2.2 2.2 0 0 0 2.1 1.7h13.4a2.2 2.2 0 0 0 2.1-1.6L30.4 8H7" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="13.5" cy="22.5" r="2.1" fill="currentColor" stroke="none"/>
+      <circle cx="25.5" cy="22.5" r="2.1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24">
+      <path d="M2.5 6.5h11v10h-11z"/>
+      <path d="M13.5 9.5h4.2l3.3 3.4v3.6h-7.5"/>
+      <circle cx="7" cy="18.5" r="2"/>
+      <circle cx="17" cy="18.5" r="2"/>
+    </symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24">
+      <path d="M4 14v-2a8 8 0 0 1 16 0v2"/>
+      <rect x="3" y="13.5" width="5" height="7.5" rx="2.2"/>
+      <rect x="16" y="13.5" width="5" height="7.5" rx="2.2"/>
+    </symbol>
+    <symbol id="i-watch" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="6"/>
+      <path d="M12 9.2V12l2 1.8"/>
+      <path d="M9 3.5h6l.8 3.2M9 20.5h6l.8-3.2"/>
+    </symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24">
+      <path d="M4 8h3.2l1.8-2.8h6L16.8 8H20a1.5 1.5 0 0 1 1.5 1.5V18A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9.5A1.5 1.5 0 0 1 4 8Z"/>
+      <circle cx="12" cy="13.5" r="3.4"/>
+    </symbol>
+    <symbol id="i-package" viewBox="0 0 24 24">
+      <path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/>
+      <path d="M3 8l9 5 9-5M12 13v8"/>
+    </symbol>
+    <symbol id="i-store" viewBox="0 0 24 24">
+      <path d="M4.5 9.5 6 4h12l1.5 5.5"/>
+      <path d="M4.5 9.5a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0"/>
+      <path d="M5 11.5V20h14v-8.5M9.5 20v-5.5h5V20"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24">
+      <path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4.5 21c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45l-5.8 3.05 1.1-6.47-4.7-4.58 6.5-.95L12 2.6Z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m4.5 12.5 5 5 10-11"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3l7.5 3v5.5c0 4.6-3.1 7.8-7.5 9.5-4.4-1.7-7.5-4.9-7.5-9.5V6L12 3Z"/>
+      <path d="m9 12 2 2 4-4"/>
+    </symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24">
+      <path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20.7s-7.7-4.7-9.8-9.4C.7 7.9 2.4 4.6 5.7 4.6c2 0 3.5 1.1 4.3 2.7.8-1.6 2.3-2.7 4.3-2.7 3.3 0 5 3.3 3.5 6.7-2.1 4.7-9.8 9.4-9.8 9.4Z"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5.2l3.4 2"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24">
+      <path d="M5 8h14l-1 12H6L5 8Z"/>
+      <path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>
+    </symbol>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="siteHeader">
+
+    <!-- ===== Top Navbar ===== -->
+    <div class="nav-top">
+
+      <!-- Logo -->
+      <a class="nav-logo nav-hover" href="#beranda" id="logoHome" aria-label="Tobazon — beranda">
+        <span class="logo-word">tobazon</span>
+        <svg class="logo-smile" viewBox="0 0 104 28" aria-hidden="true">
+          <defs>
+            <marker id="smileHead" markerWidth="7" markerHeight="7" refX="4.2" refY="3" orient="auto" markerUnits="strokeWidth">
+              <path d="M0 0 L6 3 L0 6 Z" fill="#FEBD69"/>
+            </marker>
+          </defs>
+          <path d="M9 11 C 32 26, 72 26, 95 8.5" fill="none" stroke="#FEBD69" stroke-width="3.4" stroke-linecap="round" marker-end="url(#smileHead)"/>
+        </svg>
+      </a>
+
+      <!-- Location -->
+      <button class="nav-location nav-hover" type="button" data-soon="Pemilih alamat pengiriman">
+        <svg class="ic loc-pin"><use href="#i-pin"/></svg>
+        <span class="nav-text">
+          <span class="nav-line-1">Kirim ke</span>
+          <span class="nav-line-2">Indonesia</span>
+        </span>
+      </button>
+
+      <!-- Search -->
+      <form class="nav-search" id="searchForm" role="search" aria-label="Pencarian produk">
+        <div class="search-category-wrap">
+          <select class="search-category" id="searchCategory" aria-label="Kategori pencarian">
+            <option value="semua">Semua</option>
+            <option value="elektronik">Elektronik</option>
+            <option value="komputer">Komputer</option>
+            <option value="fashion">Fashion</option>
+            <option value="rumah">Rumah &amp; Dapur</option>
+            <option value="kecantikan">Kecantikan</option>
+            <option value="olahraga">Olahraga</option>
+            <option value="buku">Buku</option>
+            <option value="mainan">Mainan &amp; Game</option>
+            <option value="otomotif">Otomotif</option>
+          </select>
+          <svg class="ic chev"><use href="#i-chev-down"/></svg>
+        </div>
+        <input
+          class="search-input"
+          id="searchInput"
+          type="text"
+          placeholder="Cari produk, merek, atau kategori…"
+          autocomplete="off"
+          aria-label="Kata kunci pencarian" />
+        <button class="search-btn" type="submit" aria-label="Cari">
+          <svg class="ic"><use href="#i-search"/></svg>
+        </button>
+      </form>
+
+      <!-- Account -->
+      <div class="nav-account-wrap has-dropdown">
+        <button class="nav-account nav-hover" id="accountBtn" type="button"
+                aria-haspopup="true" aria-expanded="false" aria-controls="accountDropdown">
+          <span class="nav-line-1">Halo, Masuk</span>
+          <span class="nav-line-2">
+            Akun &amp; Daftar
+            <svg class="ic caret"><use href="#i-chev-down"/></svg>
+          </span>
+        </button>
+        <div class="account-dropdown" id="accountDropdown" role="menu" aria-label="Menu akun">
+          <div class="dropdown-card">
+            <button class="btn btn-accent btn-block" type="button" data-soon="Halaman masuk">Masuk</button>
+            <p class="dropdown-new">Pelanggan baru? <a href="#" data-soon="Pendaftaran akun">Mulai di sini</a></p>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="#" role="menuitem" data-soon="Pesanan Saya">Pesanan Saya</a>
+            <a class="dropdown-item" href="#" role="menuitem" data-soon="Daftar Keinginan">Daftar Keinginan</a>
+            <a class="dropdown-item" href="#" role="menuitem" data-soon="Rekomendasi Produk">Rekomendasi</a>
+            <a class="dropdown-item" href="#" role="menuitem" data-soon="Pengaturan Akun">Pengaturan Akun</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders -->
+      <a class="nav-orders nav-hover" href="#" data-soon="Pengembalian &amp; Pesanan">
+        <span class="nav-line-1">Pengembalian</span>
+        <span class="nav-line-2">&amp; Pesanan</span>
+      </a>
+
+      <!-- Cart -->
+      <a class="nav-cart nav-hover" href="#/keranjang" id="cartLink" aria-label="Keranjang belanja, 0 item">
+        <span class="cart-icon-wrap">
+          <svg class="ic cart-ic"><use href="#i-cart"/></svg>
+          <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+        </span>
+        <span class="cart-label">Keranjang</span>
+      </a>
+    </div>
+
+    <!-- ===== Sub Navbar ===== -->
+    <nav class="nav-sub" aria-label="Kategori utama">
+      <button class="nav-sub-item nav-all" id="menuBtn" type="button"
+              aria-controls="drawer" aria-expanded="false">
+        <svg class="ic"><use href="#i-menu"/></svg>
+        <span>Semua</span>
+      </button>
+      <a class="nav-sub-item" href="#/penawaran">Penawaran Hari Ini</a>
+      <a class="nav-sub-item" href="#layanan" data-soon="Layanan Pelanggan">Layanan Pelanggan</a>
+      <a class="nav-sub-item" href="#kartu-hadiah" data-soon="Kartu Hadiah">Kartu Hadiah</a>
+      <a class="nav-sub-item" href="#jual" data-soon="Jual di Tobazon">Jual</a>
+      <span class="nav-sub-divider" aria-hidden="true"></span>
+      <a class="nav-sub-item nav-sub-extra" href="#/kategori/elektronik">Elektronik</a>
+      <a class="nav-sub-item nav-sub-extra" href="#/kategori/fashion">Fashion</a>
+      <a class="nav-sub-item nav-sub-extra" href="#/kategori/rumah">Rumah &amp; Dapur</a>
+      <a class="nav-sub-item nav-sub-extra" href="#buku" data-soon="Kategori Buku">Buku</a>
+      <span class="nav-sub-promo">
+        <svg class="ic"><use href="#i-truck"/></svg>
+        Gratis ongkir untuk pesanan pertama
+      </span>
+    </nav>
+  </header>
+
+  <!-- ============ MOBILE DRAWER ============ -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-avatar"><svg class="ic"><use href="#i-user"/></svg></span>
+      <h2 id="drawerTitle">Halo, Masuk</h2>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="Tutup menu">
+        <svg class="ic"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <section class="drawer-group">
+        <h3>Jelajahi Tobazon</h3>
+        <a class="drawer-link" href="#/kategori/semua">
+          <span>Semua Produk</span>
+          <svg class="ic"><use href="#i-chev-right"/></svg>
+        </a>
+        <a class="drawer-link" href="#/penawaran">
+          <span>Penawaran Hari Ini</span>
+          <svg class="ic"><use href="#i-chev-right"/></svg>
+        </a>
+        <a class="drawer-link" href="#" data-soon="Kartu Hadiah">
+          <span>Kartu Hadiah</span>
+          <svg class="ic"><use href="#i-chev-right"/></svg>
+        </a>
+        <a class="drawer-link" href="#" data-soon="Jual di Tobazon">
+          <span>Jual di Tobazon</span>
+          <svg class="ic"><use href="#i-chev-right"/></svg>
+        </a>
+      </section>
+
+      <section class="drawer-group">
+        <h3>Kategori Populer</h3>
+        <a class="drawer-link" href="#/kategori/elektronik"><span>Elektronik</span><svg class="ic"><use href="#i-chev-right"/></svg></a>
+        <a class="drawer-link" href="#/kategori/elektronik"><span>Komputer &amp; Aksesori</span><svg class="ic"><use href="#i-chev-right"/></svg></a>
+        <a class="drawer-link" href="#/kategori/fashion"><span>Fashion</span><svg class="ic"><use href="#i-chev-right"/></svg></a>
+        <a class="drawer-link" href="#/kategori/rumah"><span>Rumah &amp; Dapur</span><svg class="ic"><use href="#i-chev-right"/></svg></a>
+        <a class="drawer-link" href="#/kategori/kecantikan"><span>Kecantikan</span><svg class="ic"><use href="#i-chev-right"/></svg></a>
+        <a class="drawer-link" href="#/kategori/fashion"><span>Olahraga &amp; Outdoor</span><svg class="ic"><use href="#i-chev-right"/></svg></a>
+        <a class="drawer-link" href="#" data-soon="Buku"><span>Buku</span><svg class="ic"><use href="#i-chev-right"/></svg></a>
+        <a class="drawer-link" href="#" data-soon="Mainan &amp; Game"><span>Mainan &amp; Game</span><svg class="ic"><use href="#i-chev-right"/></svg></a>
+      </section>
+
+      <section class="drawer-group">
+        <h3>Bantuan &amp; Pengaturan</h3>
+        <a class="drawer-link" href="#" data-soon="Akun Anda"><span>Akun Anda</span><svg class="ic"><use href="#i-chev-right"/></svg></a>
+        <a class="drawer-link" href="#" data-soon="Pesanan Saya"><span>Pesanan Saya</span><svg class="ic"><use href="#i-chev-right"/></svg></a>
+        <a class="drawer-link" href="#" data-soon="Pengembalian &amp; Dana"><span>Pengembalian &amp; Dana</span><svg class="ic"><use href="#i-chev-right"/></svg></a>
+        <a class="drawer-link" href="#" data-soon="Layanan Pelanggan"><span>Layanan Pelanggan</span><svg class="ic"><use href="#i-chev-right"/></svg></a>
+        <a class="drawer-link" href="#" data-soon="Pengaturan Bahasa"><span>Bahasa: Indonesia</span><svg class="ic"><use href="#i-globe"/></svg></a>
+      </section>
+    </div>
+  </aside>
+
+  <!-- ============ HERO ============ -->
+  <main>
+    <section class="hero" id="beranda" aria-label="Promo unggulan">
+      <div class="hero-slider" id="heroSlider" aria-roledescription="carousel" aria-label="Promo Tobazon">
+        <div class="hero-track" id="heroTrack">
+
+          <!-- Slide 1 : Mega Sale -->
+          <article class="hero-slide hero-slide--deals is-active" data-slide="0" aria-hidden="false">
+            <div class="hero-inner">
+              <div class="hero-copy">
+                <p class="hero-eyebrow">
+                  <svg class="ic ic-bolt"><use href="#i-bolt"/></svg>
+                  Penawaran Hari Ini
+                </p>
+                <h1 class="hero-title">Belanja puas, <span class="hl">harga pas</span> di Tobazon</h1>
+                <p class="hero-desc">Temukan jutaan produk orisinal dengan diskon hingga 50%. Pengiriman cepat dan aman ke seluruh Indonesia.</p>
+                <div class="hero-actions">
+                  <a class="btn btn-accent btn-lg" href="#/penawaran">
+                    Belanja Penawaran
+                    <svg class="ic"><use href="#i-arrow-right"/></svg>
+                  </a>
+                  <a class="btn btn-ghost btn-lg" href="#/kategori/semua">Jelajahi Kategori</a>
+                </div>
+                <ul class="hero-trust">
+                  <li><svg class="ic"><use href="#i-check"/></svg> Garansi resmi</li>
+                  <li><svg class="ic"><use href="#i-check"/></svg> 7 hari retur</li>
+                  <li><svg class="ic"><use href="#i-shield"/></svg> Pembayaran aman</li>
+                </ul>
+              </div>
+
+              <div class="hero-visual" aria-hidden="true">
+                <div class="visual-ring ring-1"></div>
+                <div class="visual-ring ring-2"></div>
+                <div class="visual-badge">
+                  <strong>50%</strong>
+                  <span>HEMAT</span>
+                </div>
+
+                <div class="float-card pos-1">
+                  <span class="fc-icon icon-orange"><svg class="ic"><use href="#i-headphones"/></svg></span>
+                  <span class="fc-info">
+                    <span class="fc-name">Headphone Nirkabel X9</span>
+                    <span class="fc-stars">
+                      <svg class="ic ic-star"><use href="#i-star"/></svg><svg class="ic ic-star"><use href="#i-star"/></svg><svg class="ic ic-star"><use href="#i-star"/></svg><svg class="ic ic-star"><use href="#i-star"/></svg><svg class="ic ic-star"><use href="#i-star"/></svg>
+                    </span>
+                    <span class="fc-price">Rp349.000 <s>Rp599.000</s></span>
+                  </span>
+                </div>
+
+                <div class="float-card pos-2">
+                  <span class="fc-icon icon-navy"><svg class="ic"><use href="#i-watch"/></svg></span>
+                  <span class="fc-info">
+                    <span class="fc-name">Smartwatch S2</span>
+                    <span class="fc-price">Rp1.299.000</span>
+                  </span>
+                </div>
+
+                <div class="float-card pos-3">
+                  <span class="fc-icon icon-blue"><svg class="ic"><use href="#i-camera"/></svg></span>
+                  <span class="fc-info">
+                    <span class="fc-name">Kamera Pro 4K</span>
+                    <span class="fc-price">Rp4.599.000</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 2 : Pengiriman -->
+          <article class="hero-slide hero-slide--ship" data-slide="1" aria-hidden="true">
+            <div class="hero-inner">
+              <div class="hero-copy">
+                <p class="hero-eyebrow">
+                  <svg class="ic"><use href="#i-truck"/></svg>
+                  Pengiriman Ekspres
+                </p>
+                <h1 class="hero-title">Gratis ongkir, paket datang lebih cepat</h1>
+                <p class="hero-desc">Pesanan sebelum pukul 15.00 dikirim hari yang sama ke lebih dari 100 kota di Indonesia.</p>
+                <div class="hero-actions">
+                  <a class="btn btn-accent btn-lg" href="#ongkir" data-soon="Cek wilayah pengiriman">Cek Wilayah Pengiriman</a>
+                  <a class="btn btn-outline-dark btn-lg" href="#pengiriman" data-soon="Info pengiriman">Pelajari Pengiriman</a>
+                </div>
+                <ul class="hero-trust">
+                  <li><svg class="ic"><use href="#i-package"/></svg> Lacak real-time</li>
+                  <li><svg class="ic"><use href="#i-shield"/></svg> Asuransi pengiriman</li>
+                </ul>
+              </div>
+
+              <div class="hero-visual" aria-hidden="true">
+                <div class="visual-ring ring-1"></div>
+                <div class="visual-ring ring-2"></div>
+                <div class="visual-badge badge-pill">
+                  <strong>GRATIS</strong>
+                  <span>ONGKIR</span>
+                </div>
+
+                <div class="float-card pos-1 fc-column ship-card">
+                  <div class="fc-row">
+                    <span class="fc-icon icon-blue lg"><svg class="ic"><use href="#i-truck"/></svg></span>
+                    <span class="fc-info">
+                      <span class="fc-name">Pengiriman Ekspres</span>
+                      <span class="fc-sub">Estimasi tiba 1–2 hari</span>
+                    </span>
+                  </div>
+                  <div class="ship-track">
+                    <span class="ship-dot is-done"></span>
+                    <span class="ship-line is-done"></span>
+                    <span class="ship-dot is-done"></span>
+                    <span class="ship-line"></span>
+                    <span class="ship-dot"></span>
+                  </div>
+                  <div class="ship-labels">
+                    <span>Diproses</span><span>Dikirim</span><span>Tiba</span>
+                  </div>
+                </div>
+
+                <div class="float-card pos-2">
+                  <span class="fc-icon icon-orange"><svg class="ic"><use href="#i-package"/></svg></span>
+                  <span class="fc-info">
+                    <span class="fc-name">Paket #TBZ-8821</span>
+                    <span class="fc-sub">Dalam perjalanan ke Bandung</span>
+                  </span>
+                </div>
+
+                <div class="float-card pos-3">
+                  <span class="fc-icon icon-green"><svg class="ic"><use href="#i-check"/></svg></span>
+                  <span class="fc-info">
+                    <span class="fc-name">Pesanan diterima</span>
+                    <span class="fc-sub">Jakarta · 2 jam lalu</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 3 : Jual -->
+          <article class="hero-slide hero-slide--sell" data-slide="2" aria-hidden="true">
+            <div class="hero-inner">
+              <div class="hero-copy">
+                <p class="hero-eyebrow">
+                  <svg class="ic"><use href="#i-store"/></svg>
+                  Tobazon untuk Penjual
+                </p>
+                <h1 class="hero-title">Mulai jualan, raih jutaan pembeli</h1>
+                <p class="hero-desc">Buka toko gratis dalam hitungan menit. Kelola produk, pesanan, dan pembayaran dalam satu dasbor.</p>
+                <div class="hero-actions">
+                  <a class="btn btn-accent btn-lg" href="#jual" data-soon="Pendaftaran penjual">Daftar Jadi Penjual</a>
+                  <a class="btn btn-ghost btn-lg" href="#jual-info" data-soon="Panduan berjualan">Pelajari Cara Jual</a>
+                </div>
+                <ul class="hero-trust">
+                  <li><svg class="ic"><use href="#i-check"/></svg> Gratis buka toko</li>
+                  <li><svg class="ic"><use href="#i-check"/></svg> Pembayaran aman</li>
+                  <li><svg class="ic"><use href="#i-check"/></svg> Dukungan penjual</li>
+                </ul>
+              </div>
+
+              <div class="hero-visual" aria-hidden="true">
+                <div class="visual-ring ring-1"></div>
+                <div class="visual-ring ring-2"></div>
+
+                <div class="float-card pos-1 fc-column store-card">
+                  <div class="fc-row">
+                    <span class="fc-icon icon-orange lg"><svg class="ic"><use href="#i-store"/></svg></span>
+                    <span class="fc-info">
+                      <span class="fc-name">Toko Gadget Jaya</span>
+                      <span class="fc-sub">Penjual Terverifikasi</span>
+                    </span>
+                  </div>
+                  <div class="store-stats">
+                    <div><strong>4.9</strong><span>Rating</span></div>
+                    <div><strong>12rb+</strong><span>Produk</span></div>
+                    <div><strong>98%</strong><span>Puas</span></div>
+                  </div>
+                </div>
+
+                <div class="float-card pos-2 chart-card">
+                  <span class="fc-info">
+                    <span class="fc-name">Penjualan minggu ini</span>
+                    <span class="chart-bars" aria-hidden="true">
+                      <i style="--h:38%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:100%"></i><i style="--h:72%"></i><i style="--h:92%"></i>
+                    </span>
+                    <span class="chart-up"><svg class="ic"><use href="#i-chart"/></svg> +128% dibanding minggu lalu</span>
+                  </span>
+                </div>
+
+                <div class="float-card pos-3">
+                  <span class="fc-icon icon-green"><svg class="ic"><use href="#i-package"/></svg></span>
+                  <span class="fc-info">
+                    <span class="fc-name">Pesanan baru #TBZ-1024</span>
+                    <span class="fc-price">Rp1.299.000</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Arrows -->
+      <button class="hero-arrow hero-prev" id="heroPrev" type="button" aria-label="Promo sebelumnya">
+        <svg class="ic"><use href="#i-arrow-left"/></svg>
+      </button>
+      <button class="hero-arrow hero-next" id="heroNext" type="button" aria-label="Promo berikutnya">
+        <svg class="ic"><use href="#i-arrow-right"/></svg>
+      </button>
+
+      <!-- Dots -->
+      <div class="hero-dots" id="heroDots" role="tablist" aria-label="Pilih slide promo">
+        <button class="dot is-active" type="button" data-index="0" role="tab" aria-label="Slide 1: Mega Sale" aria-selected="true"></button>
+        <button class="dot" type="button" data-index="1" role="tab" aria-label="Slide 2: Pengiriman" aria-selected="false"></button>
+        <button class="dot" type="button" data-index="2" role="tab" aria-label="Slide 3: Jadi Penjual" aria-selected="false"></button>
+      </div>
+
+      <!-- Bottom fade menyatu dengan background halaman -->
+      <div class="hero-fade" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ KARTU KATEGORI (overlap khas Amazon) ============ -->
+    <section class="cat-overlap" aria-label="Kategori unggulan">
+      <div class="container">
+        <div class="cat-grid" id="catGrid"><!-- dirender oleh script.js --></div>
+      </div>
+    </section>
+
+    <!-- ============ PENAWARAN HARI INI ============ -->
+    <section class="deals-section" id="penawaran">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <h2 class="section-title">Penawaran Hari Ini</h2>
+            <span class="deal-countdown" id="dealCountdown">
+              <svg class="ic"><use href="#i-clock"/></svg>
+              Berakhir dalam
+              <b id="cdTime">00:00:00</b>
+            </span>
+          </div>
+          <div class="section-head-right">
+            <a class="section-link" href="#" data-soon="Semua penawaran">Lihat semua penawaran</a>
+            <div class="deal-nav">
+              <button class="deal-nav-btn" id="dealsPrev" type="button" aria-label="Penawaran sebelumnya">
+                <svg class="ic"><use href="#i-arrow-left"/></svg>
+              </button>
+              <button class="deal-nav-btn" id="dealsNext" type="button" aria-label="Penawaran berikutnya">
+                <svg class="ic"><use href="#i-arrow-right"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="deals-viewport">
+          <div class="deals-track" id="dealsTrack"><!-- dirender oleh script.js --></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GRID PRODUK + FILTER ============ -->
+    <section class="products-section" id="produk">
+      <div class="container">
+        <div class="section-head products-head">
+          <h2 class="section-title">Rekomendasi untuk Anda</h2>
+          <div class="filter-chips" id="filterChips" role="tablist" aria-label="Filter kategori produk"></div>
+        </div>
+        <div class="product-grid" id="productGrid"><!-- dirender oleh script.js --></div>
+        <p class="grid-empty" id="gridEmpty" hidden>
+          Tidak ada produk pada kategori ini. Coba kategori lain, ya.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ PRIME BANNER ============ -->
+    <section class="prime-section">
+      <div class="container">
+        <div class="prime-banner">
+          <div class="prime-copy">
+            <span class="prime-word">tobazon<span class="prime-tag">prime</span></span>
+            <h3>Belanja tanpa batas dengan Tobazon Prime</h3>
+            <p>Gratis ongkir ekspres, penawaran eksklusif, dan pengembalian mudah 30 hari.</p>
+          </div>
+          <div class="prime-action">
+            <button class="btn btn-accent btn-lg" type="button" data-soon="Pendaftaran Tobazon Prime">
+              Coba Gratis 30 Hari
+            </button>
+            <small>Batalkan kapan saja · Syarat &amp; ketentuan berlaku</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <button class="back-to-top" id="backToTop" type="button">Kembali ke Atas</button>
+    <div class="footer-main">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="nav-logo footer-logo" href="#beranda" aria-label="Tobazon beranda">
+            <span class="logo-word">tobazon</span>
+            <svg class="logo-smile" viewBox="0 0 104 28" aria-hidden="true">
+              <path d="M9 11 C 32 26, 72 26, 95 8.5" fill="none" stroke="#FEBD69" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M89 5.5 97 7.5 92.5 15 Z" fill="#FEBD69"/>
+            </svg>
+          </a>
+          <p class="footer-tagline">Demo clone e-commerce bergaya Amazon — dibangun dengan HTML, CSS, dan JavaScript murni.</p>
+        </div>
+        <nav class="footer-cols" aria-label="Tautan footer">
+          <div class="footer-col">
+            <h4>Kenali Tobazon</h4>
+            <a href="#" data-soon="Tentang Tobazon">Tentang Kami</a>
+            <a href="#" data-soon="Karier">Karier</a>
+            <a href="#" data-soon="Blog Tobazon">Blog</a>
+            <a href="#" data-soon="Hubungan Media">Hubungan Media</a>
+          </div>
+          <div class="footer-col">
+            <h4>Bantuan</h4>
+            <a href="#" data-soon="Pusat Bantuan">Pusat Bantuan</a>
+            <a href="#" data-soon="Pesanan Saya">Pesanan Saya</a>
+            <a href="#" data-soon="Pengembalian">Pengembalian Barang</a>
+            <a href="#" data-soon="Layanan Pelanggan">Hubungi Kami</a>
+          </div>
+          <div class="footer-col">
+            <h4>Cara Berbelanja</h4>
+            <a href="#" data-soon="Akun Tobazon">Akun Anda</a>
+            <a href="#/keranjang">Keranjang</a>
+            <a href="#" data-soon="Daftar Keinginan">Daftar Keinginan</a>
+            <a href="#" data-soon="Kupon &amp; Promo">Kupon Promo</a>
+          </div>
+          <div class="footer-col">
+            <h4>Jual di Tobazon</h4>
+            <a href="#" data-soon="Pendaftaran Penjual">Mulai Jualan</a>
+            <a href="#" data-soon="Pusat Penjual">Pusat Penjual</a>
+            <a href="#" data-soon="Iklan Produk">Iklankan Produk</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year">2027</span> Tobazon · Dibuat untuk tujuan pembelajaran. Bukan situs resmi Amazon.com, Inc.</p>
+    </div>
+  </footer>
+
+  <!-- Toast container -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
