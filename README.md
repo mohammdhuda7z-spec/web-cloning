@@ -1,2 +1,0 @@
-# web-cloning
-tugas MDC
